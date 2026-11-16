@@ -1,0 +1,26 @@
+# Secrets — never commit (API tokens, passwords)
+.env
+*.env
+configuration.json
+
+# Local data samples
+data/raw/*
+!data/raw/.gitkeep
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# dbt
+dbt/target/
+dbt/dbt_packages/
+dbt/logs/
+profiles.yml
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
