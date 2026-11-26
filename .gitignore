@@ -6,7 +6,7 @@ configuration.json
 # Local data samples
 data/raw/*
 !data/raw/.gitkeep
-
+connector/files/
 # Python
 __pycache__/
 *.pyc
