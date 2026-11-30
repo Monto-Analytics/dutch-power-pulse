@@ -7,5 +7,10 @@ sources:
       - name: public_power
         description: "Production et consommation d'électricité aux Pays-Bas par type (solaire, éolien, gaz…), par quart d'heure, en MW. Format long"
       - name: price_day_ahead
-        description: "Prix day-ahead de la zone NL, par quart d'heure, en EUR/MWh. Format long : une ligne par (zone, horodatage, série)."
-
+        description: "Prix day-ahead de la zone NL, par quart d'heure, en EUR/MWh. Format long"
+  - name: google_sheets_ref
+    schema: google_sheets_ref
+    database: POWER_PULSE
+    tables:
+      - name: c_02_factors
+        description: "Émissions de CO2 par type de production, en gCO2eq/kWh."
