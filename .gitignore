@@ -7,6 +7,7 @@ configuration.json
 data/raw/*
 !data/raw/.gitkeep
 connector/files/
+logs
 # Python
 __pycache__/
 *.pyc

@@ -1,0 +1,11 @@
+sources:
+  - name: energy_charts
+    description: "Données brutes Energy-Charts (Fraunhofer ISE), chargées par Fivetran via un connecteur Python."
+    schema: ENERGY_CHARTS_NL
+    database: POWER_PULSE
+    tables:
+      - name: public_power
+        description: "Production et consommation d'électricité aux Pays-Bas par type (solaire, éolien, gaz…), par quart d'heure, en MW. Format long"
+      - name: price_day_ahead
+        description: "Prix day-ahead de la zone NL, par quart d'heure, en EUR/MWh. Format long : une ligne par (zone, horodatage, série)."
+
