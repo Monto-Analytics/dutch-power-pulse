@@ -1,0 +1,37 @@
+models:
+  - name: fct_power_market_15min
+    description: "Marché électrique NL par quart d'heure : prix day-ahead, production par source, consommation et intensité carbone."
+    columns:
+      - name: interval_start_utc
+        description: "Début du quart d'heure en UTC. Clé de la table."
+        data_tests:
+          - unique
+          - not_null
+      - name: interval_start_local
+        description: "Début du quart d'heure, heure d'Amsterdam."
+      - name: price_eur_mwh
+        description: "Prix day-ahead NL en EUR/MWh. Vide si non publié par la source."
+      - name: solar_mw
+        description: "Production solaire en MW."
+      - name: wind_mw
+        description: "Production éolienne (terre + mer) en MW."
+      - name: gas_mw
+        description: "Production des centrales à gaz en MW."
+      - name: coal_mw
+        description: "Production des centrales à charbon en MW."
+      - name: load_mw
+        description: "Consommation totale du pays en MW."
+      - name: renewable_share_pct
+        description: "Part du renouvelable dans la consommation, en %."
+      - name: co2_kg_per_mwh
+        description: "Intensité carbone de la production NL, en kgCO2eq/MWh (= gCO2eq/kWh)."
+      - name: renewable_mw
+        description: "Production renouvelable (solaire, éolien, biomasse), en MW."
+      - name: fossil_mw
+        description: "Production fossile (gaz, charbon), en MW."
+      - name: other_mw
+        description: "Autres productions (nucléaire, déchets, autres), en MW."
+      - name: generation_mwh
+        description: "Énergie produite par les sources ayant un facteur CO2, en MWh."
+      - name: co2_tonnes
+        description: "CO2 émis pendant le quart d'heure, en tonnes."

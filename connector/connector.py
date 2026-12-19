@@ -129,7 +129,8 @@ def update(configuration: dict, state: dict):
                 stream["endpoint"],
                 {stream["area_param"]: area, "start": start.isoformat(), "end": end.isoformat()},
             )
-            unit = payload.get("unit")
+            default_unit = payload.get("unit")
+            units = {s["id"]: s.get("unit", default_unit) for s in payload.get("series", [])}
 
             # Aplatir : 1 enregistrement API (timestamp + plusieurs séries) -> plusieurs lignes
             rows = 0
@@ -142,7 +143,7 @@ def update(configuration: dict, state: dict):
                             "timestamp": record.get("timestamp"),
                             "series": series,
                             "value": value,
-                            "unit": unit,
+                            "unit": units.get(series, default_unit),
                         },
                     )
                     rows += 1

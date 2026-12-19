@@ -1,0 +1,18 @@
+models:
+  - name: stg_public_power
+    description: "mode de production et electricite produite" 
+    columns:
+      - name : interval_start_utc
+        description : "Start of the quarter-hour, in UTC." 
+        data_tests: 
+          - not_null
+      - name : metric
+        description: "Series name : production type (Solar, wind_onshore, fossil_gas...),load , residual_load,or renewable shares "
+        data_tests:
+          - not_null
+          - accepted_values: 
+             arguments : 
+               values: ['cross_border_electricity_trading','nuclear','biomass','fossil_hard_','fossil_hard_coal', 'fossil_gas', 'others', 'waste', 'wind_offshore', 'wind_onshore', 'solar', 'load', 'residual_load', 'renewable_share_of_load', 'renewable_share_of_generation']
+             config :
+               severity: warn
+      
